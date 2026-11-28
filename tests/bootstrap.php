@@ -9,7 +9,7 @@ spl_autoload_register(static function (string $class) use ($appRoot, $workspaceR
     $prefixes = [
         'OCA\\FlzBerichte\\Tests\\' => $appRoot . '/tests/',
         'OCA\\FlzBerichte\\' => $appRoot . '/lib/',
-        'OCA\\LocalBase\\Tests\\' => $workspaceRoot . '/localbase/tests/',
+        'OCA\\LocalBase\\Tests\\' => $workspaceRoot . '/test-harness/',
     ];
     foreach ($prefixes as $prefix => $directory) {
         if (!str_starts_with($class, $prefix)) continue;
