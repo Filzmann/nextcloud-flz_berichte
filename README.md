@@ -24,5 +24,6 @@ Nextcloud-App `flz_berichte`: Pilot für die Vormerkung ZM-05 im systemweiten Zu
 - `ROADMAP.md`: offene Arbeit und Entscheidungen (Vormerkung ZM-05).
 - `CHANGELOG.md`: abgeschlossene Änderungen.
 - `docs/architecture.md`: fachliche und technische Architektur, Daten- und Integrationsgrenzen.
+- `docs/datenschutzkonzept.md`: Datenschutzkonzept ZM-05 (Konzept, 28.11.2026).
 - `docs/l10n-inventory.md`: Lokalisierungsinventar (Quelltexte und Kataloge).
 - `docs/manual-acceptance.md`: manuelle Prüfvorschrift.

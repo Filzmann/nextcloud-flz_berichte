@@ -1,6 +1,6 @@
 # Roadmap
 
-Pilot für ZM-05 (Aggregierte Berichte) aus dem systemweiten Zukunftsplan. Alle fachlichen Entscheidungen stehen noch aus:
+Pilot für ZM-05 (Aggregierte Berichte) aus dem systemweiten Zukunftsplan. **Datenschutzkonzept liegt vor** (`docs/datenschutzkonzept.md`, 28.11.2026, Freigabe Simon): k≥5 je Aggregationszelle, Jahresscheiben, keine Persistenz von Berichten, Export nur mit Wasserzeichen. Die fachlichen Entscheidungen zur Umsetzung stehen noch aus:
 
 - Empfänger, Granularität, Export, Aufbewahrung und Reidentifikationsrisiko aggregierter Berichte
 - Produktgrenze, Owner, Daten, Rechte, Datenschutz, Runtimegrenze und Releaseweg sind vor fachlicher Umsetzung zu entscheiden.
