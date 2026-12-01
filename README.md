@@ -27,3 +27,4 @@ Nextcloud-App `flz_berichte`: Pilot für die Vormerkung ZM-05 im systemweiten Zu
 - `docs/datenschutzkonzept.md`: Datenschutzkonzept ZM-05 (Konzept, 28.11.2026).
 - `docs/l10n-inventory.md`: Lokalisierungsinventar (Quelltexte und Kataloge).
 - `docs/manual-acceptance.md`: manuelle Prüfvorschrift.
+- `docs/manual/HANDBUCH.md`: Handbuch für Anwenderinnen/Anwender und Administratorinnen/Administratoren (PDF beim Release).
