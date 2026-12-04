@@ -4,87 +4,59 @@ declare(strict_types=1);
 
 namespace OCA\FlzBerichte\Listener;
 
+use OCA\FlzBerichte\Vendor\Filzmann\Shared\SuiteNavigation\StandaloneNavigationListener as SuiteStandaloneNavigationListener;
+use OCA\FlzBerichte\Vendor\Filzmann\Shared\SuiteNavigation\SuiteMenuReader;
 use OCP\App\IAppManager;
-use OCP\EventDispatcher\Event;
-use OCP\EventDispatcher\IEventListener;
+use OCP\Capabilities\ICapabilitiesManager;
 use OCP\IL10N;
 use OCP\INavigationManager;
-use OCP\Server;
 use OCP\IURLGenerator;
 use OCP\IUserSession;
-use OCP\Navigation\Events\LoadAdditionalEntriesEvent;
-use Throwable;
 
 /**
- * Standalone-Menüeintrag ohne LocalBase (neue Apps dürfen LocalBase nicht nutzen,
- * Umstellung auf flz_shared/flz_organization): bewusst lokaler, OCP-only Listener.
- * Registriert den lokalisierten Namen, solange OrgSuite für das Konto nicht
- * aktiv ist ODER die OrgSuite menu_enabled === false ist.
- * Mit aktiver OrgSuite und menu_enabled !== false ist eine Aufnahme in den
- * FLZ-Suite-Bereich eine eigene, gesondert beauftragte Cross-App-Änderung in orgsuite.
+ * Dünne app-spezifische Subklasse des Kategorie-A-Moduls SuiteNavigation aus
+ * flz_shared 0.5.0 (orgsuite-SuiteMenuCapability-Consumer-Regel Simon
+ * 2026-12-01): Das Vendor-Modul implementiert die Fallback-Logik (eigener
+ * Eintrag, wenn orgsuite nicht aktiv ist ODER menu_enabled === false ODER die
+ * eigene App-ID in menu_apps der eigenen Suite fehlt); app-lokal bleiben nur
+ * App-ID, Suite und der Navigationseintrag. Der öffentliche Capability-Vertrag
+ * wird ausschließlich über die öffentliche OCP-Capabilities-API gelesen.
  * Navigation erteilt keine Rechte.
- *
- * @template-implements IEventListener<LoadAdditionalEntriesEvent>
  */
-final class StandaloneNavigationListener implements IEventListener {
+final class StandaloneNavigationListener extends SuiteStandaloneNavigationListener {
     public const ORDER = 88;
+    private const APP_ID = 'flz_berichte';
+    private const SUITE = 'flz';
 
     public function __construct(
-        private IUserSession $userSession,
-        private IAppManager $appManager,
-        private INavigationManager $navigation,
+        IUserSession $userSession,
+        IAppManager $appManager,
+        INavigationManager $navigation,
+        ?ICapabilitiesManager $capabilities,
         private IURLGenerator $url,
         private IL10N $l10n,
-    ) {}
-
-    public function handle(Event $event): void {
-        if (!$event instanceof LoadAdditionalEntriesEvent) {
-            return;
-        }
-
-        $user = $this->userSession->getUser();
-        if ($user === null) {
-            return;
-        }
-
-        // If orgsuite is NOT enabled for this user, show our own navigation entry
-        if (!$this->appManager->isEnabledForUser('orgsuite', $user)) {
-            $this->registerStandaloneEntry();
-            return;
-        }
-
-        // OrgSuite IS enabled for this user
-        // Check the SuiteMenuCapability: if menu_enabled === false, show our own entry
-        // If capability is missing or throws, default to current behavior (no entry)
-        try {
-            /** @var \OC\CapabilitiesManager $manager */
-            $manager = Server::get('\OC\CapabilitiesManager');
-            $capabilities = $manager->getCapabilities();
-
-            // Defensively check for the orgsuite capability and menu_enabled flag
-            if (isset($capabilities['orgsuite']['menu_enabled'])
-                && $capabilities['orgsuite']['menu_enabled'] === false) {
-                $this->registerStandaloneEntry();
-                return;
-            }
-        } catch (Throwable) {
-            // Capability access failed (old orgsuite version, missing class, etc.)
-            // Default to current behavior: don't show our own entry
-        }
-
-        // Default: orgsuite is enabled and (capability missing or menu_enabled !== false)
-        // Don't show our own entry, orgsuite handles navigation
-    }
-
-    private function registerStandaloneEntry(): void {
-        $this->navigation->add(fn(): array => [
-            'id' => 'flz_berichte',
-            'type' => INavigationManager::TYPE_APPS,
-            'app' => 'flz_berichte',
-            'href' => $this->url->linkToRoute('flz_berichte.page.index'),
-            'icon' => $this->url->imagePath('flz_berichte', 'app.svg'),
-            'name' => $this->l10n->t('Aggregierte Berichte'),
-            'order' => self::ORDER,
-        ]);
+    ) {
+        parent::__construct(
+            $userSession,
+            $appManager,
+            $navigation,
+            $capabilities !== null
+                ? new SuiteMenuReader($capabilities)
+                : new SuiteMenuReader(new class implements ICapabilitiesManager {
+                    public function registerCapability(callable $callable): void {}
+                    public function getCapabilities(): array { return []; }
+                }),
+            self::APP_ID,
+            self::SUITE,
+            fn (): array => [
+                'id' => self::APP_ID,
+                'type' => INavigationManager::TYPE_APPS,
+                'app' => self::APP_ID,
+                'href' => $this->url->linkToRoute('flz_berichte.page.index'),
+                'icon' => $this->url->imagePath(self::APP_ID, 'app.svg'),
+                'name' => $this->l10n->t('Aggregierte Berichte'),
+                'order' => self::ORDER,
+            ],
+        );
     }
 }
