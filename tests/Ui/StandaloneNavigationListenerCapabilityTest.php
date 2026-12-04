@@ -10,9 +10,11 @@ declare(strict_types=1);
  * Contract: Der app-lokale StandaloneNavigationListener ist eine dünne
  * Subklasse des Vendor-Listeners und konsumiert den öffentlichen
  * SuiteMenuCapability-Vertrag ausschließlich über die öffentliche
- * OCP-Capabilities-API (Vendor SuiteMenuReader auf ICapabilitiesManager).
- * Die private \OC\CapabilitiesManager-API und Server::get dürfen nicht
- * verwendet werden. Ein app-lokaler SuiteMenuGateway existiert nicht.
+ * DI-registrierten nativen CapabilitiesManager OC\CapabilitiesManager (Vendor
+ * SuiteMenuReader; NC 35 bietet keine oeffentliche OCP-Reader-Schnittstelle, der
+ * NC-Kern injiziert dieselbe Klasse). Server::get und die nicht existente
+ * OCP\Capabilities\ICapabilitiesManager duerfen nicht verwendet werden.
+ * Ein app-lokaler SuiteMenuGateway existiert nicht.
  *
  * Behavior cases a-j are covered in tests/StandaloneNavigationListenerTest.php;
  * this file verifies the wiring structure and syntax.
@@ -31,7 +33,7 @@ $listenerRequired = [
     'extends SuiteStandaloneNavigationListener' => 'Subklasse des Vendor-StandaloneNavigationListener',
     $vendorBase => 'Vendor-Basis-Namespace (flz_shared 0.5.0)',
     'SuiteMenuReader' => 'Konsumiert den Vendor-SuiteMenuReader',
-    'ICapabilitiesManager' => 'Oeffentliche OCP-Capabilities-API',
+    'OC\\CapabilitiesManager' => 'DI-registrierter nativer CapabilitiesManager (NC 35: keine oeffentliche OCP-Reader-Schnittstelle)',
     'INavigationManager::TYPE_APPS' => 'Korrekte oeffentliche Schnittstelle OCP' . $bs . 'INavigationManager',
     "'flz_berichte'" => 'App-ID an den Vendor-Listener',
     "'flz'" => 'Suite-Schluessel flz an den Vendor-Listener',
@@ -45,9 +47,9 @@ foreach ($listenerRequired as $element => $description) {
         $missing[] = $description;
     }
 }
-// Private Nextcloud-APIs and the wrong navigation interface remain forbidden
+// NC 35: keine oeffentliche OCP-Reader-Schnittstelle; Server::get, OCP\Capabilities\ICapabilitiesManager und die falsche Navigation-Schnittstelle bleiben verboten
 $forbidden = [
-    $bs . 'OC' . $bs . 'CapabilitiesManager' => 'private CapabilitiesManager-API',
+    'OCP' . $bs . 'Capabilities' . $bs . 'ICapabilitiesManager' => 'nicht existente OCP\\Capabilities\\ICapabilitiesManager',
     'Server::get' => 'Server::get',
     'OCP' . $bs . 'Navigation' . $bs . 'INavigationManager' => 'inkorrektes OCP' . $bs . 'Navigation' . $bs . 'INavigationManager',
 ];
@@ -132,7 +134,7 @@ foreach (['lib/Listener/StandaloneNavigationListener.php', 'lib/AppInfo/Applicat
 }
 
 echo "* Listener ist duenne Vendor-Subklasse (flz_shared 0.5.0 SuiteNavigation): PASS\n";
-echo "* Oeffentlicher Capability-Vertrag via ICapabilitiesManager/SuiteMenuReader, keine private API: PASS\n";
+echo "* Capability-Vertrag via DI-registriertem OC\\CapabilitiesManager/SuiteMenuReader (fail-closed), kein Server::get: PASS\n";
 echo "* Kein app-lokaler SuiteMenuGateway, Vendor-Bundle 0.5.0 gelockt, korrekte OCP" . $bs . "INavigationManager-Schnittstelle: PASS\n";
 echo "* Wiring (Application-Autoload, bootstrap-Reihenfolge, .gitignore): PASS\n";
 echo "* Syntax validation: PASS\n";

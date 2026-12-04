@@ -9,7 +9,7 @@ use OCP\App\IAppManager;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
-use OCP\Capabilities\ICapabilitiesManager;
+use OC\CapabilitiesManager;
 use OCP\IL10N;
 use OCP\INavigationManager;
 use OCP\IURLGenerator;
@@ -31,7 +31,7 @@ final class Application extends App implements IBootstrap {
         // wird ausschließlich über die öffentliche OCP-Capabilities-API gelesen.
         $context->registerService(StandaloneNavigationListener::class, static function ($c): StandaloneNavigationListener {
             try {
-                $capabilities = $c->get(ICapabilitiesManager::class);
+                $capabilities = $c->get(CapabilitiesManager::class);
             } catch (Throwable) {
                 // Kein auflösbarer CapabilitiesManager: Listener fällt auf leere Capabilities zurück.
                 $capabilities = null;

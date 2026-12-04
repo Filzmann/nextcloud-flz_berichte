@@ -2,26 +2,26 @@
 
 declare(strict_types=1);
 
-namespace OCP\Capabilities {
-    interface ICapabilitiesManager {
-        public function registerCapability(callable $callable): void;
-        public function getCapabilities(): array;
+namespace OC {
+    class CapabilitiesManager {
+        public function registerCapability(callable $callable): void {}
+        public function getCapabilities(bool $public = false, bool $initialState = false): array { return []; }
     }
 }
 
 namespace {
     use OCA\FlzBerichte\Vendor\Filzmann\Shared\SuiteNavigation\SuiteMenuReader;
-    use OCP\Capabilities\ICapabilitiesManager;
+    use OC\CapabilitiesManager;
 
     // Normalisierung des oeffentlichen SuiteMenuCapability-Vertrags ueber den
     // Vendor-SuiteMenuReader (flz_shared 0.5.0, SuiteNavigation):
     // (['orgsuite' => ['menu_enabled' => bool, 'menu_apps' => ['flz' => list<string>, ...]]]).
 
     $makeReader = static function (?array $capabilities, bool $throws = false): SuiteMenuReader {
-        return new SuiteMenuReader(new class($capabilities, $throws) implements ICapabilitiesManager {
+        return new SuiteMenuReader(new class($capabilities, $throws) extends CapabilitiesManager {
             public function __construct(private ?array $capabilities, private bool $throws) {}
             public function registerCapability(callable $callable): void {}
-            public function getCapabilities(): array {
+            public function getCapabilities(bool $public = false, bool $initialState = false): array {
                 if ($this->throws) {
                     throw new RuntimeException('capabilities broken');
                 }

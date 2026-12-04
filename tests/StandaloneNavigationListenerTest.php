@@ -33,17 +33,17 @@ namespace OCP\App {
     }
 }
 
-namespace OCP\Capabilities {
-    interface ICapabilitiesManager {
-        public function registerCapability(callable $callable): void;
-        public function getCapabilities(): array;
+namespace OC {
+    class CapabilitiesManager {
+        public function registerCapability(callable $callable): void {}
+        public function getCapabilities(bool $public = false, bool $initialState = false): array { return []; }
     }
 }
 
 namespace {
     use OCA\FlzBerichte\Listener\StandaloneNavigationListener;
     use OCP\App\IAppManager;
-    use OCP\Capabilities\ICapabilitiesManager;
+    use OC\CapabilitiesManager;
     use OCP\IL10N;
     use OCP\INavigationManager;
     use OCP\IURLGenerator;
@@ -86,11 +86,11 @@ namespace {
     /**
      * Helper to create a capabilities manager mock (optionally throwing)
      */
-    function createCapabilitiesManager(array $capabilities, bool $throws = false): ICapabilitiesManager {
-        return new class($capabilities, $throws) implements ICapabilitiesManager {
+    function createCapabilitiesManager(array $capabilities, bool $throws = false): CapabilitiesManager {
+        return new class($capabilities, $throws) extends CapabilitiesManager {
             public function __construct(private array $capabilities, private bool $throws) {}
             public function registerCapability(callable $callable): void {}
-            public function getCapabilities(): array {
+            public function getCapabilities(bool $public = false, bool $initialState = false): array {
                 if ($this->throws) { throw new \RuntimeException('capabilities broken'); }
                 return $this->capabilities;
             }
@@ -236,5 +236,5 @@ namespace {
     echo "  (f) menu_apps.flz ohne eigene ID -> Fallback-Eintrag (exakt): PASS\n";
     echo "  (g) menu_apps fehlt -> kein eigener Eintrag: PASS\n";
     echo "  (h) menu_enabled nicht bool -> kein eigener Eintrag: PASS\n";
-    echo "  (i/j) null ICapabilitiesManager-Fallback: PASS\n";
+    echo "  (i/j) null CapabilitiesManager-Fallback: PASS\n";
 }
