@@ -1,5 +1,5 @@
 <?php
-script('flz_berichte','l10n');
+script('flz_berichte','shared/l10n');
 script('flz_berichte','app');
 style('flz_berichte','app');
 ?>
