@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { runInNewContext } from 'node:vm'
 
-const l10nUrl = new URL('../js/l10n.js', import.meta.url)
+const l10nUrl = new URL('../js/shared/l10n.js', import.meta.url)
 const source = readFileSync(l10nUrl, 'utf8')
 
 function load(locale, withTranslations) {
@@ -18,6 +18,7 @@ function load(locale, withTranslations) {
         Date,
     }
     runInNewContext(source, context, { filename: fileURLToPath(l10nUrl) })
+    if (window.OCA?.FlzBerichte?.Shared?.l10n !== window.FlzBerichte?.l10n) throw new Error('flz_shared-Bundle exportiert nicht sowohl window.OCA.FlzBerichte.Shared.l10n als auch window.FlzBerichte.l10n.')
     return window.FlzBerichte.l10n
 }
 

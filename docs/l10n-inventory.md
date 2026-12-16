@@ -25,7 +25,7 @@ serverseitig `config.php locale`), fachlicher Fallback `de-DE`.
 
 | Bereich | Datei | Quelltexte |
 | --- | --- | --- |
-| Statusmeldung | `js/app.js` via `js/l10n.js` (`window.FlzBerichte.l10n.t`) | `Pilot ZM-05 – Aggregierte Berichte: Seite betriebsbereit, fachliche Funktionen folgen.` |
+| Statusmeldung | `js/app.js` via `js/shared/l10n.js` (`window.FlzBerichte.l10n.t`) | `Pilot ZM-05 – Aggregierte Berichte: Seite betriebsbereit, fachliche Funktionen folgen.` |
 
 `tests/Ui/L10nCatalogContractTest.php` erzwingt, dass jeder Quelltext in
 jedem Katalog vorhanden ist; `tests/Ui/TemplateLocalizationContractTest.php`
