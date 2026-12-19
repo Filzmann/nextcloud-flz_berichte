@@ -16,4 +16,8 @@ Bestandteil der Filzmann Full Suite für Nextcloud (Open Source, AGPL).</descrip
     <website>https://github.com/Filzmann/flz-full-suite</website>
     <bugs>https://github.com/Filzmann/nextcloud-flz-berichte/issues</bugs>
     <dependencies><php min-version="8.3"/><nextcloud min-version="33" max-version="35"/></dependencies>
+    <commands>
+        <command>OCA\FlzBerichte\Command\SeedDemoCommand</command>
+        <command>OCA\FlzBerichte\Command\CleanupDemoCommand</command>
+    </commands>
 </info>
