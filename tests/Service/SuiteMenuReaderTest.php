@@ -14,7 +14,7 @@ namespace {
     use OC\CapabilitiesManager;
 
     // Normalisierung des oeffentlichen SuiteMenuCapability-Vertrags ueber den
-    // Vendor-SuiteMenuReader (flz_shared 0.5.0, SuiteNavigation):
+    // Vendor-SuiteMenuReader (flz_shared 0.9.3, SuiteNavigation):
     // (['orgsuite' => ['menu_enabled' => bool, 'menu_apps' => ['flz' => list<string>, ...]]]).
 
     $makeReader = static function (?array $capabilities, bool $throws = false): SuiteMenuReader {
