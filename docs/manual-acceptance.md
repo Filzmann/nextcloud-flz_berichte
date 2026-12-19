@@ -54,3 +54,16 @@ projektspezifischen Statusbegriffe dieses Formulars haben Vorrang.
 | R1 | PILOT-01: App-Seite `GET /apps/flz_berichte/` rendert nach Aktivierung mit sichtbarem Titel „Aggregierte Berichte“ und Pilot-Hinweis | | [ ] bestanden [ ] fehlgeschlagen [ ] nicht geprüft [ ] nicht betroffen | |
 | R2 | PILOT-02: Menü: OrgSuite inaktiv → Eintrag „Aggregierte Berichte“ (Order 90) im App-Menü, kein Duplikat; OrgSuite aktiv → Seite weiterhin direkt erreichbar | | [ ] bestanden [ ] fehlgeschlagen [ ] nicht geprüft [ ] nicht betroffen | |
 | R3 | PILOT-03: App-Icon (`img/app.svg`) wird im Menü geladen | | [ ] bestanden [ ] fehlgeschlagen [ ] nicht geprüft [ ] nicht betroffen | |
+
+## DDEV-Abnahmelauf 2026-12-19 (maschinell prüfbarer Anteil)
+
+Maschinell geprüft in diesem Lauf (DDEV `nextcloud-dev`, Nextcloud 35.0.3.2, `occ status`: maintenance false, needsDbUpgrade false):
+
+- App ist enabled (`occ config:app:get flz_berichte enabled` = yes).
+- PHP-Suite `php tests/run.php`: OK. JS-Suite `node tests/run-js.mjs`: OK.
+- Browser (headless Chrome, synthetischer Account `brwcheck`): `GET /index.php/apps/flz_berichte/` → HTTP 200, App-Root vorhanden; keine JS-Konsolenfehler außer den umgebungsbedingten Theming-Favicon-500ern (appdata-Theming in DDEV nicht schreibbar) und fachlich erwarteten 403s (fehlende Berechtigung des synthetischen Accounts).
+
+- App war in DDEV nicht enabled → enabled; Seite lädt (200), Titel „Aggregierte Berichte“.
+
+
+Manuelle Browser-Feinschritte (Tastatur/Fokus im Detail, reale Smartphone-Ansicht) bleiben außerhalb dieses Laufs und sind — soweit nicht oben als bestanden belegt — als „nicht geprüft“ zu werten.
