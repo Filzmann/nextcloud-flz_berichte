@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace OCA\FlzBerichte\AppInfo;
 
+use OCA\FlzBerichte\Listener\DemoContentStateChangedListener;
 use OCA\FlzBerichte\Listener\StandaloneNavigationListener;
 use OCP\App\IAppManager;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
+use OCA\FlzBerichte\Vendor\Filzmann\Shared\Event\DemoContentStateChangedEvent;
 use OC\CapabilitiesManager;
 use OCP\IL10N;
 use OCP\INavigationManager;
@@ -47,6 +49,8 @@ final class Application extends App implements IBootstrap {
             );
         });
         $context->registerEventListener(LoadAdditionalEntriesEvent::class, StandaloneNavigationListener::class);
+        // Gemeinsamer Demo-Content-Vertrag V1 (DC-01): zentraler Aktiv-/Deaktivierungs-Status wird app-eigen abgebildet.
+        $context->registerEventListener(DemoContentStateChangedEvent::class, DemoContentStateChangedListener::class);
     }
 
     public function boot(\OCP\AppFramework\Bootstrap\IBootContext $context): void {}

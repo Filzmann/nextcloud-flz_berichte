@@ -2,7 +2,12 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
     <id>flz_berichte</id>
     <name>Filzmann Aggregierte Berichte</name>
-    <summary>Pilot Aggregierte Berichte: DSGVO-konform, self-hosted auf Ihrem eigenen Nextcloud-Server</summary>
+    <summary>Pilot Aggregierte Berichte: DSGVO-konform, self-hosted auf Ihrem eigenen Nextcloud-Server</summary>    <description lang="de">Aggregierte Auswertungen über alle FLZ-Fach-Apps — ohne Individualbezug, read-only über öffentliche V1-Verträge.
+
+**Funktionen**
+- Provider-Status der Quell-Apps sichtbar (fehlender Provider = kontrolliert leer)
+- Fehlinterpretationsschutz: keine Leistungsbewertung von Einzelpersonen</description>
+
     <description>Pilot-App für die Vormerkung ZM-05 im systemweiten Zukunftsplan. Aktuell nur Einstiegsseite, noch keine fachlichen Funktionen.
 
 Alle Daten bleiben auf Ihrem eigenen Nextcloud-Server (Self-Hosted / On-Prem): keine US-Cloud, keine Drittlandsübermittlung, kein AVV mit US-Anbietern nötig. Open Source unter AGPL — Quellcode und Datenhoheit liegen bei Ihnen.
@@ -16,4 +21,8 @@ Bestandteil der Filzmann Full Suite für Nextcloud (Open Source, AGPL).</descrip
     <website>https://github.com/Filzmann/flz-full-suite</website>
     <bugs>https://github.com/Filzmann/nextcloud-flz-berichte/issues</bugs>
     <dependencies><php min-version="8.3"/><nextcloud min-version="33" max-version="35"/></dependencies>
+    <commands>
+        <command>OCA\FlzBerichte\Command\SeedDemoCommand</command>
+        <command>OCA\FlzBerichte\Command\CleanupDemoCommand</command>
+    </commands>
 </info>
