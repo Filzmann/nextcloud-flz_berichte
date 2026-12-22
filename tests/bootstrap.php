@@ -13,6 +13,7 @@ if (is_file($appRoot . '/vendor/flz-shared/php/vendor/autoload.php')) {
 
 spl_autoload_register(static function (string $class) use ($appRoot, $workspaceRoot): void {
     $prefixes = [
+        'OCA\\FlzDataProtection\\PublicApi\\V1\\' => $appRoot . '/tests/stubs/FlzDataProtection/PublicApi/V1/',
         'OCA\\FlzBerichte\\Tests\\' => $appRoot . '/tests/',
         'OCA\\FlzBerichte\\' => $appRoot . '/lib/',
         'OCA\\LocalBase\\Tests\\' => $workspaceRoot . '/test-harness/',

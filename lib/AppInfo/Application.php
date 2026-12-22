@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace OCA\FlzBerichte\AppInfo;
 
+use OCA\FlzBerichte\Listener\SuiteViewProviderListener;
+use OCA\FlzBerichte\Privacy\BerichteProviderListener;
+use OCA\FlzDataProtection\PublicApi\V1\RegisterProcessingMetadataProvidersEvent;
+use OCA\OrgSuite\PublicApi\V1\RegisterSuiteViewProvidersEvent;
+
 use OCA\FlzBerichte\Listener\DemoContentStateChangedListener;
 use OCA\FlzBerichte\Listener\StandaloneNavigationListener;
 use OCP\App\IAppManager;
@@ -27,7 +32,10 @@ final class Application extends App implements IBootstrap {
         parent::__construct(self::APP_ID, $urlParams);
     }
 
-    public function register(IRegistrationContext $context): void {
+    public function register(IRegistrationContext $context): void
+    {
+        $context->registerEventListener(RegisterSuiteViewProvidersEvent::class, SuiteViewProviderListener::class);
+        $context->registerEventListener(RegisterProcessingMetadataProvidersEvent::class, BerichteProviderListener::class);
         $context->registerCapability(\OCA\FlzBerichte\Capability\ProductFamilyCapability::class);
         // Standalone-Navigation konsumiert das zentrale SuiteNavigation-Modul aus
         // flz_shared 0.5.0 (Vendor-Bundle); der orgsuite-SuiteMenuCapability-Vertrag

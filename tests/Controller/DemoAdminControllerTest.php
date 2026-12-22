@@ -105,6 +105,21 @@ namespace {
         public function isAdmin($uid) { return $this->admin && $uid === 'admin'; }
     };
 
+    $previewL10n = new class implements \OCP\IL10N
+    {
+        public function t(string $text, array $parameters = []): string
+        {
+            return $text;
+        }
+    };
+    $preview = new \OCA\FlzBerichte\Service\SuiteViewProvider($groupsFor(true), $previewL10n);
+    if (array_column($preview($plainUser, true)['sections'], 'label') !== ['Pilot (ZM-05)']
+        || array_column($preview($adminUser, true)['sections'], 'label') !== ['Pilot (ZM-05)', 'Demo-Pack']
+        || $preview($adminUser, false)['sections'] !== [])
+    {
+        throw new RuntimeException('Der Pilot darf den Demo-Bereich nur für native Admins projizieren.');
+    }
+
     $make = static fn(?IUser $user, bool $admin, BerichteDemoPackService $pack): DemoAdminController =>
         new DemoAdminController($request, $sessionFor($user), $groupsFor($admin), $pack, $logger);
 

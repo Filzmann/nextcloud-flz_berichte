@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "app_id": "flz_berichte",
+  "processings": [
+    {
+      "processing_id": "report_view_visibility",
+      "name": "Sichtbarkeit des Demo-Bereichs in der Vorschau",
+      "controller": {
+        "component": "Aggregierte Berichte",
+        "business_owner": {
+          "status": "PRIVACY-DECISION-REQUIRED",
+          "affected_data": "Sichtbarkeit des Demo-Bereichs",
+          "planned_processing": "Prüfung der nativen Administration für die Vorschau",
+          "missing_decision": "Fachliche Zuständigkeit beim Betreiber",
+          "reason": "Die Zuständigkeit hängt von der lokalen Organisation ab.",
+          "technical_impact": "Die Berechtigung folgt der lokalen Gruppenverwaltung.",
+          "privacy_preserving_alternative": "Nur synthetische Testkonten verwenden.",
+          "responsible_party": "Betreiber",
+          "blocking": false
+        }
+      },
+      "data_categories": ["Nextcloud-Konto und native Administrationsrolle während der Auswertung"],
+      "data_subjects": ["In der OrgSuite-Vorschau ausgewählte Konten"],
+      "purposes": ["Anzeigen, ob der Bereich Demo-Pack für das ausgewählte Konto sichtbar wäre"],
+      "access_roles": ["Datenschutzbeauftragte", "Native Administration, solange die Gruppe Datenschutzbeauftragte unbesetzt ist"],
+      "recipients": [
+        {
+          "category": "OrgSuite und die zur Vorschau berechtigte Person",
+          "allowed_disclosures": ["Sichtbare Bereichsbezeichnungen und Prüfstatus"],
+          "conditions": ["Serverseitige Prüfung durch OrgSuite vor der Auswertung"]
+        }
+      ],
+      "data_sources": ["OrgSuite suite_access_preview", "Native Nextcloud-Gruppenverwaltung"],
+      "legal_basis": {
+        "status": "PRIVACY-DECISION-REQUIRED",
+        "affected_data": "Kontobezogene Sichtbarkeit",
+        "planned_processing": "Vorschau der Demo-Verwaltung",
+        "missing_decision": "Rechtsgrundlage der kontobezogenen Vorschau",
+        "reason": "Der Betreiber muss den Einsatz für sein Verzeichnis beurteilen.",
+        "technical_impact": "Die Sichtbarkeit ergibt sich aus der nativen Administrationsrolle.",
+        "privacy_preserving_alternative": "Synthetische Testkonten verwenden.",
+        "responsible_party": "Betreiber",
+        "blocking": true
+      },
+      "retention": {
+        "policy_id": "report_view_request",
+        "trigger": "Abschluss der Anfrage",
+        "duration_or_deadline": "Bis zum Ende der Anfrage",
+        "action": "delete",
+        "conditions_or_holds": ["Die Prüfung erfolgt ausschließlich im Arbeitsspeicher."]
+      },
+      "logging": {
+        "audit_requirements": ["OrgSuite meldet Fehler der Sichtprüfung datensparsam."],
+        "personal_data_policy": "Keine Kennungen oder Berechtigungsergebnisse im App-Log."
+      },
+      "backup": {
+        "relevance": "not_applicable",
+        "restore_handling": "Keine gespeicherten Vorschauen. Jede Anfrage prüft die aktuelle native Rolle."
+      },
+      "exports_and_reports": {
+        "article_15_relevance": "Keine gespeicherten Vorschauwerte.",
+        "other_outputs": ["Berechtigungsvorschau in OrgSuite"],
+        "minimization": "Nur statische Bereichsbezeichnungen und Prüfstatus."
+      },
+      "data_subject_rights": {
+        "article_15": "Zuständige Benutzerverwaltung in Nextcloud.",
+        "rectification": "Berichtigung der nativen Gruppenmitgliedschaft in Nextcloud.",
+        "restriction": "Zugriff über OrgSuite und Nextcloud begrenzen.",
+        "erasure_or_anonymization": "Die App speichert keine Kopie."
+      },
+      "international_transfers": "Die Auswertung erfolgt innerhalb der Nextcloud-Instanz.",
+      "automated_decisions": "Anzeige der sichtbaren Bereiche in der Vorschau.",
+      "special_safeguards": ["Kein Sitzungswechsel", "Keine Ausführung von Demo-Aktionen"],
+      "systems": ["Nextcloud", "orgsuite", "flz_berichte"]
+    }
+  ]
+}
