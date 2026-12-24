@@ -163,19 +163,21 @@ namespace {
         throw new RuntimeException('Vor install() muss der Demo-Content inaktiv sein (deny by default).');
     }
 
-    // install(): genau eine Demo-Empfängergruppe mit k>=5 synthetischen Mitgliedern.
+    // install(): 5 synthetische Demokonten; die Demo-Gruppe wird nur vorgeschlagen, nicht angelegt.
     $result = $pack->install();
-    $group = $groups->get('flz-demo-berichte-empfaenger');
-    if ($group === null || count($group->getUsers()) !== 5) {
-        throw new RuntimeException('install() muss die Gruppe flz-demo-berichte-empfaenger mit genau 5 Mitgliedern anlegen (k>=5).');
+    if ($groups->get('flz-demo-berichte-empfaenger') !== null) {
+        throw new RuntimeException('install() darf die Demo-Gruppe flz-demo-berichte-empfaenger nicht automatisch anlegen.');
+    }
+    if (($result['accounts']['proposedGroups'] ?? []) !== ['flz-demo-berichte-empfaenger']) {
+        throw new RuntimeException('install() muss die Demo-Gruppe als Neuanlage-Vorschlag melden.');
     }
     foreach (range(1, 5) as $i) {
         if ($users->get('flz-demo-berichte-' . $i) === null) {
             throw new RuntimeException('Demokonto flz-demo-berichte-' . $i . ' fehlt nach install().');
         }
     }
-    if ($result['accounts']['createdUsers'] !== 5 || $result['accounts']['createdGroups'] !== 1) {
-        throw new RuntimeException('install() muss 5 Demokonten und 1 Demogruppe anlegen.');
+    if ($result['accounts']['createdUsers'] !== 5 || $result['accounts']['createdGroups'] !== 0) {
+        throw new RuntimeException('install() muss 5 Demokonten anlegen und 0 Gruppen anlegen.');
     }
     if (!$pack->isActive()) {
         throw new RuntimeException('install() muss den app-eigenen Status demo_content_active setzen.');
@@ -189,8 +191,8 @@ namespace {
     if ($again['accounts']['createdUsers'] !== 0 || $again['accounts']['reusedUsers'] !== 5) {
         throw new RuntimeException('Erneutes install() muss idempotent sein (0 neue, 5 wiederverwendete Konten).');
     }
-    if (count($group->getUsers()) !== 5) {
-        throw new RuntimeException('Erneutes install() darf die Demo-Gruppe nicht duplizieren.');
+    if ($groups->get('flz-demo-berichte-empfaenger') !== null) {
+        throw new RuntimeException('Erneutes install() darf die Demo-Gruppe weiterhin nicht anlegen.');
     }
 
     // Fremddaten-sicher: das nicht registrierte Fremdkonto bleibt unberührt.
@@ -200,11 +202,11 @@ namespace {
 
     // cleanup(): entfernt nur eigene Demo-Daten und setzt den Status zurück.
     $cleanup = $pack->cleanup();
-    if ($cleanup['deletedUsers'] !== 5 || $cleanup['deletedGroups'] !== 1) {
-        throw new RuntimeException('cleanup() muss 5 Demokonten und 1 Demogruppe entfernen.');
+    if ($cleanup['deletedUsers'] !== 5 || $cleanup['deletedGroups'] !== 0) {
+        throw new RuntimeException('cleanup() muss 5 Demokonten entfernen; nie angelegte Demo-Gruppen werden nicht gelöscht.');
     }
     if ($groups->get('flz-demo-berichte-empfaenger') !== null || $users->get('flz-demo-berichte-1') !== null) {
-        throw new RuntimeException('cleanup() muss Demo-Gruppe und Demokonten vollständig entfernen.');
+        throw new RuntimeException('cleanup() muss die Demokonten vollständig entfernen; die Demo-Gruppe bleibt abwesend.');
     }
     if ($pack->isActive() || $config->getValueBool('flz_berichte', 'demo_content_active', false) !== false) {
         throw new RuntimeException('cleanup() muss den app-eigenen Status demo_content_active zurücksetzen.');
