@@ -20,7 +20,7 @@ final class CleanupDemoCommand extends Command {
         return $this->l10n?->t($text) ?? $text;
     }
 
-    protected function configure(): void { $this->setName('flz_berichte:demo:cleanup')->setDescription($this->t('Entfernt die synthetische Demo-Empfängergruppe flz-demo-berichte-empfaenger samt Demokonten vollständig wieder.')); }
+    protected function configure(): void { $this->setName('flz_berichte:demo:cleanup')->setDescription($this->t('Entfernt die synthetische Demo-Empfängergruppe BR-Mitglieder samt Demokonten vollständig wieder.')); }
 
     protected function execute(InputInterface $input, OutputInterface $output): int {
         $result = $this->demoPack->cleanup();

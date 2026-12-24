@@ -20,7 +20,7 @@ final class SeedDemoCommand extends Command {
         return $this->l10n?->t($text) ?? $text;
     }
 
-    protected function configure(): void { $this->setName('flz_berichte:demo:seed')->setDescription($this->t('Erzeugt die synthetische Demo-Empfängergruppe flz-demo-berichte-empfaenger mit fünf Demokonten.')); }
+    protected function configure(): void { $this->setName('flz_berichte:demo:seed')->setDescription($this->t('Erzeugt die synthetische Demo-Empfängergruppe BR-Mitglieder mit fünf Demokonten.')); }
 
     protected function execute(InputInterface $input, OutputInterface $output): int {
         $result = $this->demoPack->install();

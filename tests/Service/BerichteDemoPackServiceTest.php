@@ -165,10 +165,10 @@ namespace {
 
     // install(): 5 synthetische Demokonten; die Demo-Gruppe wird nur vorgeschlagen, nicht angelegt.
     $result = $pack->install();
-    if ($groups->get('flz-demo-berichte-empfaenger') !== null) {
-        throw new RuntimeException('install() darf die Demo-Gruppe flz-demo-berichte-empfaenger nicht automatisch anlegen.');
+    if ($groups->get('BR-Mitglieder') !== null) {
+        throw new RuntimeException('install() darf die Demo-Gruppe BR-Mitglieder nicht automatisch anlegen.');
     }
-    if (($result['accounts']['proposedGroups'] ?? []) !== ['flz-demo-berichte-empfaenger']) {
+    if (($result['accounts']['proposedGroups'] ?? []) !== ['BR-Mitglieder']) {
         throw new RuntimeException('install() muss die Demo-Gruppe als Neuanlage-Vorschlag melden.');
     }
     foreach (range(1, 5) as $i) {
@@ -191,7 +191,7 @@ namespace {
     if ($again['accounts']['createdUsers'] !== 0 || $again['accounts']['reusedUsers'] !== 5) {
         throw new RuntimeException('Erneutes install() muss idempotent sein (0 neue, 5 wiederverwendete Konten).');
     }
-    if ($groups->get('flz-demo-berichte-empfaenger') !== null) {
+    if ($groups->get('BR-Mitglieder') !== null) {
         throw new RuntimeException('Erneutes install() darf die Demo-Gruppe weiterhin nicht anlegen.');
     }
 
@@ -205,7 +205,7 @@ namespace {
     if ($cleanup['deletedUsers'] !== 5 || $cleanup['deletedGroups'] !== 0) {
         throw new RuntimeException('cleanup() muss 5 Demokonten entfernen; nie angelegte Demo-Gruppen werden nicht gelöscht.');
     }
-    if ($groups->get('flz-demo-berichte-empfaenger') !== null || $users->get('flz-demo-berichte-1') !== null) {
+    if ($groups->get('BR-Mitglieder') !== null || $users->get('flz-demo-berichte-1') !== null) {
         throw new RuntimeException('cleanup() muss die Demokonten vollständig entfernen; die Demo-Gruppe bleibt abwesend.');
     }
     if ($pack->isActive() || $config->getValueBool('flz_berichte', 'demo_content_active', false) !== false) {

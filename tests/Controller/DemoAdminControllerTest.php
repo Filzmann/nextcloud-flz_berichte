@@ -65,12 +65,12 @@ namespace OCA\FlzBerichte\Service {
             public function install(): array {
                 $this->installCalls++;
                 if ($this->throwOnInstall) throw new \RuntimeException('interner Fehler mit SQL-Fragment password=geheim');
-                return ['accounts' => ['createdUsers' => 5, 'reusedUsers' => 0, 'createdGroups' => 1], 'group' => 'flz-demo-berichte-empfaenger', 'members' => 5];
+                return ['accounts' => ['createdUsers' => 5, 'reusedUsers' => 0, 'createdGroups' => 1], 'group' => 'BR-Mitglieder', 'members' => 5];
             }
             public function cleanup(): array {
                 $this->cleanupCalls++;
                 if ($this->throwOnCleanup) throw new \RuntimeException('interner Fehler mit SQL-Fragment password=geheim');
-                return ['group' => 'flz-demo-berichte-empfaenger', 'deletedUsers' => 5, 'deletedGroups' => 1, 'keptGroups' => []];
+                return ['group' => 'BR-Mitglieder', 'deletedUsers' => 5, 'deletedGroups' => 1, 'keptGroups' => []];
             }
         }
     }
