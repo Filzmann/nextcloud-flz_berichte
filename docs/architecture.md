@@ -13,9 +13,10 @@ Pilot für die Vormerkung ZM-05 im systemweiten Zukunftsplan. Die App besitzt ke
 
 ## Daten und Datenschutz
 
-- Der aktuelle Pilot rendert ausschließlich die statische Einstiegsseite und deren Navigation. Er führt keine fachliche personenbezogene Verarbeitung aus und besitzt keine eigenen persistierten personenbezogenen Daten, AppConfig-Werte mit Personenbezug, Dateien, Shares oder Exporte. `PersonalDataProvider` und `PermissionProvider` sind aktuell nicht anwendbar. `ProcessingMetadataProvider` ist für den aktuellen Umfang nicht anwendbar. Deshalb gibt es aktuell keinen `resources/privacy-processing.json`; das Fehlen der Datei allein begründet keine Nichtanwendbarkeit. Die Entscheidung gilt nur für diesen Pilotumfang und wird bei jeder Scopeänderung neu bewertet. Vor der ersten personenbezogenen Fachverarbeitung werden deren app-lokaler Processing-Katalog und die anwendbaren Provider samt Retention-, Drittpersonen- und Testaufgaben geführt.
+- Für die OrgSuite-Vorschau prüft die App die native Adminrolle des ausgewählten Kontos. Der app-lokale Katalog in `resources/privacy-processing.json` dokumentiert `report_view_visibility`. Der optionale `ProcessingMetadataProvider` liefert die Metadaten über das öffentliche Registrierungsereignis des Datenschutz-Centers.
+- Die Vorschau erzeugt keine eigenen gespeicherten Personenwerte oder fachlichen Berechtigungen. Die native Administration entscheidet über die Sichtbarkeit des Demo-Bereichs. `PersonalDataProvider` und `PermissionProvider` sind für den aktuellen Umfang nicht anwendbar. Bei neuen Datenklassen oder Berechtigungen ist diese Entscheidung neu zu prüfen.
 - Es gibt keine SQL-, Reflection-, Datei-, AppConfig- oder Migrator-Fallbacks für fehlende Provider.
 
 ## Cross-App-Grenzen
 
-- Keine direkten Zugriffe auf Tabellen, Controller, interne Klassen, Assets oder Dateipfade anderer Apps. Optionale Integrationen erfolgen später ausschließlich über kleine öffentliche, versionierte Event-Verträge; ein fehlender Provider ist ein gültiger Standalone-Zustand und erteilt keine Rechte.
+- Keine direkten Zugriffe auf Tabellen, Controller, interne Klassen, Assets oder Dateipfade anderer Apps. Optionale Integrationen erfolgen ausschließlich über kleine öffentliche, versionierte Event-Verträge; ein fehlender Provider ist ein gültiger Standalone-Zustand und erteilt keine Rechte.

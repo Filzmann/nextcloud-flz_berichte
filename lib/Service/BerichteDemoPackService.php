@@ -10,7 +10,7 @@ use OCA\FlzBerichte\Vendor\Filzmann\Shared\Service\DemoAccountProvisioningServic
 use OCP\IAppConfig;
 
 /**
- * Zweck: Installiert die synthetische Demo-Empfängergruppe flz-demo-berichte-empfaenger
+ * Zweck: Installiert die synthetische Demo-Empfängergruppe BR-Mitglieder
  * mit fünf Demokonten (flz-demo-berichte-1 … -5) und räumt sie vollständig wieder auf.
  *
  * Fachlicher Vertrag (ZM-05): Aggregierte Berichte werden pro Aufruf neu berechnet und
@@ -26,7 +26,8 @@ use OCP\IAppConfig;
  */
 final class BerichteDemoPackService implements DemoContentPackInterface {
     public const PACK_ID = 'flz_berichte-demo';
-    public const DEMO_GROUP = 'flz-demo-berichte-empfaenger';
+    // Reale Rollengruppe: BR-Mitglieder (statt Demo-Gruppe), damit sie produktiv weiterverwendet wird.
+    public const DEMO_GROUP = 'BR-Mitglieder';
     /** k>=5-Mindestschwelle (ZM-05) für berichtspflichtige Empfängergruppen. */
     private const MEMBER_COUNT = 5;
     private const ACTIVE_KEY = 'demo_content_active';

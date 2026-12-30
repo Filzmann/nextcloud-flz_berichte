@@ -10,7 +10,7 @@ const CONFIG = {
     rootSelector: '#flz-berichte-app',
     headingParts: ['Aggregierte Berichte'],
     navigateTo: null,
-    expectStatus: 404,
+    expectStatus: 200,
 };
 
 export async function run(api) {
